@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторія Alpha-1</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/lab.css' %}">
+</head>
+
+<body class="story-page lab-page">
+
+    <div style="background-image: url('{% static 'static/images/lab.png' %}'); ..."></div>
+    
+    <div class="background-layer" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('{% static 'images/lab.png' %}');
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+    "></div>
+
+    <div class="content-box">
+        <h2>НАУКОВИЙ СЕКТОР: ЛАБОРАТОРІЯ</h2>
+        <p>Система живлення вимагає ручної синхронізації реактора для накопичення енергії.</p>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div>Рівень енергії</div>
+                <div id="energy-val" class="stat-value">50.0%</div>
+            </div>
+            <div class="stat-card">
+                <div>Стан реактора</div>
+                <div id="status-text" class="stat-value">STABLE</div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="charge-btn" class="btn-start">
+                ⚡ ЗАПУСТИТИ ЦИКЛ ЗАРЯДКИ
+            </button>
+        </div>
+
+        <div id="charge-info" class="charge-status">Очікування ініціалізації...</div>
+
+        <br>
+        <a href="/map/" class="btn-start back-btn">НА КАРТУ</a>
+    </div>
+
+    <script>
+        let energy = 50.0;
+        const energyDisp = document.getElementById('energy-val');
+        const statusDisp = document.getElementById('status-text');
+        const infoDisp = document.getElementById('charge-info');
+        const btn = document.getElementById('charge-btn');
+
+        function updateScreen() {
+            energyDisp.innerText = energy.toFixed(1) + "%";
+            
+            if (energy < 20) {
+                energyDisp.style.color = "#e74c3c";
+                statusDisp.innerText = "CRITICAL";
+                statusDisp.style.color = "#e74c3c";
+            } else {
+                energyDisp.style.color = "#5dade2";
+                statusDisp.innerText = "STABLE";
+                statusDisp.style.color = "#5dade2";
+            }
+        }
+
+        setInterval(() => {
+            if (energy > 0) {
+                energy -= 0.1;
+                updateScreen();
+            }
+        }, 1500);
+
+        btn.addEventListener('click', () => {
+            if (energy < 100) {
+                energy = Math.min(100, energy + 3);
+                infoDisp.innerText = "Генерація: +3.0% додано до мережі";
+                updateScreen();
+                
+                btn.style.opacity = "0.7";
+                setTimeout(() => btn.style.opacity = "1", 100);
+            }
+        });
+    </script>
+</body>
+</html>

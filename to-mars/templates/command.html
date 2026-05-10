@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Центр керування Alpha-5</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/command.css' %}">
+</head>
+<body class="story-page">
+    <div class="content-box">
+        <h2>ГОЛОВНИЙ ТЕРМІНАЛ: ЗВ'ЯЗОК</h2>
+        <p>Налаштуйте антену на частоту 434.5 MHz для передачі даних на Альфа-5.</p>
+
+        <div class="signal-box">
+            <div class="display-screen">
+                <div id="signal-wave"></div>
+                <div id="freq-display">0.0 MHz</div>
+            </div>
+            
+            <input type="range" min="400" max="460" step="0.1" value="410" id="freq-slider" class="slider">
+        </div>
+
+        <div id="comms-status" class="status-offline">СИГНАЛ ВІДСУТНІЙ</div>
+
+        <div class="actions">
+            <button id="send-btn" class="btn-start" disabled>ПЕРЕДАТИ ДАНІ</button>
+        </div>
+
+        <br>
+        <a href="/map/" class="btn-start back-btn">НА КАРТУ</a>
+    </div>
+
+    <script>
+        const slider = document.getElementById('freq-slider');
+        const freqDisp = document.getElementById('freq-display');
+        const status = document.getElementById('comms-status');
+        const btn = document.getElementById('send-btn');
+        const targetFreq = 434.5;
+
+        slider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            freqDisp.innerText = val.toFixed(1) + " MHz";
+
+            if (Math.abs(val - targetFreq) < 0.5) {
+                status.innerText = "СИГНАЛ СТАБІЛЬНИЙ";
+                status.className = "status-online";
+                btn.disabled = false;
+                btn.style.backgroundColor = "#f1c40f";
+            } else {
+                status.innerText = "ШУМ ТА ПЕРЕШКОДИ";
+                status.className = "status-offline";
+                btn.disabled = true;
+                btn.style.backgroundColor = "#555";
+            }
+        });
+
+        btn.addEventListener('click', () => {
+            alert("Дані успішно відправлені на Альфа-5! Зв'язок встановлено.");
+        });
+    </script>
+</body>
+</html>

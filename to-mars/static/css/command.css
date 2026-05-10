@@ -1,0 +1,47 @@
+.signal-box {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #555;
+    margin: 20px 0;
+}
+
+.display-screen {
+    height: 60px;
+    background: #000;
+    border: 1px solid #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+#freq-display {
+    font-family: 'Courier New', monospace;
+    font-size: 2rem;
+    color: #00ff00;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.slider {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #f1c40f;
+}
+
+#comms-status {
+    font-weight: bold;
+    padding: 10px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.status-offline { color: #e74c3c; }
+.status-online { color: #f1c40f; text-shadow: 0 0 10px #f1c40f; }
+
+.back-btn {
+    background-color: #34495e;
+    text-decoration: none;
+}

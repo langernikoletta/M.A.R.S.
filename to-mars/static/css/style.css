@@ -1,0 +1,151 @@
+body {
+
+    background-image: url('../static/images/first-wallp..jpg'); /* Фонове зображення */
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.btn-start {
+    background-image: url('../static/images/first-wallp..jpg') !important;
+    padding: 15px 35px;
+    background-color: #ff4500;
+    color: rgb(255, 240, 230);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+.btn-start:hover {
+    background-color: transparent;
+    border: 2px solid #ff4500;
+    box-shadow: 0 0 15px #ff4500;
+}
+
+.start-screen {
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.start-screen h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.start-screen p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+.story-page {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    backdrop-filter: blur(3px);
+}
+
+.default-mars {
+    background-image: url('../static/images/second-wallp..jpg') !important;
+}
+
+.content-box {
+    background: rgba(255, 202, 177, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    border: 2px solid #ff4500;
+    box-shadow: 0 0 30px rgba(255, 230, 220, 0.3);
+    
+    width: 85%;
+    max-width: 700px;
+    max-height: 85vh;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.story-text {
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding-right: 15px;
+    text-align: justify;
+}
+
+.content-box h2 {
+    color: #ff4500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 0;
+}
+
+
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.stat-card {
+    background: rgba(255, 69, 0, 0.1);
+    border: 1px solid #ff4500;
+    padding: 10px 20px;
+    border-radius: 15px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #ff4500;
+}
+
+.slider {
+    width: 100%;
+    accent-color: #ff4500;
+    margin: 20px 0;
+}
+
+.content-box .btn-start {
+    margin-top: 10px;
+    border-radius: 50px;
+}
+
+
+
+
+.story-page {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+
+.lab-page {
+    background-image: url('../static/images/lab.png') !important;
+}
+
+.greenhouse-page {
+    background-image: url('../static/images/orandj.png') !important;
+}
+
+.map-page {
+    background-image: url('../static/images/mars_mapp.png') !important;
+}

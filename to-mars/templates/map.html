@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Карта бази Alpha-5</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/map.css' %}">
+</head>
+<body class="map-body">
+    <div class="map-container">
+        <div class="location-node greenhouse" onclick="location.href='/greenhouse/'">
+            <span class="label">Оранжерея</span>
+            <div class="pulse"></div>
+        </div>
+
+        <div class="location-node command-center" onclick="location.href='/command/'">
+            <span class="label">Центр керування</span>
+            <div class="pulse star"></div>
+        </div>
+
+        <div class="location-node lab" onclick="location.href='/lab/'">
+            <span class="label">Лабораторія</span>
+            <div class="pulse"></div>
+        </div>
+        
+        <svg class="lines-overlay">
+            <line x1="50%" y1="20%" x2="50%" y2="80%" class="line"/>
+            <line x1="20%" y1="50%" x2="80%" y2="50%" class="line"/>
+        </svg>
+    </div>
+
+    <script src="{% static 'js/map.js' %}"></script>
+</body>
+</html>

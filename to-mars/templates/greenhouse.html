@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Оранжерея - Alpha-5</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* Додаткові стилі, щоб усе трималося купи */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap; /* Щоб на малих екранах блоки не вилазили */
+        }
+        .stat-card {
+            background: rgba(39, 174, 96, 0.2);
+            border: 1px solid #27ae60;
+            padding: 10px 20px;
+            border-radius: 10px;
+            min-width: 100px;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+    </style>
+</head>
+<body class="story-page">
+    <div class="content-box">
+        <h2>МОДУЛЬ: ОРАНЖЕРЕЯ</h2>
+        <p>Тут вирощуються культури для забезпечення екіпажу їжею. Слідкуйте за показниками.</p>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div>Кисень</div>
+                <div id="oxy-val" class="stat-value">95.0%</div>
+            </div>
+            <div class="stat-card">
+                <div>Температура</div>
+                <div class="stat-value">22°C</div>
+            </div>
+            <div class="stat-card">
+                <div>Енергія</div>
+                <div id="energy-val" class="stat-value">80.0%</div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="water-btn" class="btn-start" style="background-color: #27ae60; border: none;">
+                💧 ПОЛИТИ РОСЛИНИ
+            </button>
+        </div>
+
+        <br>
+        <a href="/map/" class="btn-start" style="text-decoration: none;">ПОВЕРНУТИСЯ ДО КАРТИ</a>
+    </div>
+
+    <script>
+        let oxygen = 95.0;
+        let energy = 80.0;
+
+        const oxyElement = document.getElementById('oxy-val');
+        const energyElement = document.getElementById('energy-val');
+        const waterBtn = document.getElementById('water-btn');
+
+        function updateDisplay() {
+            oxyElement.innerText = oxygen.toFixed(1) + "%";
+            energyElement.innerText = energy.toFixed(1) + "%";
+        }
+
+        setInterval(() => {
+            if (oxygen > 0) {
+                oxygen -= 0.2;
+                energy -= 0.05;
+                updateDisplay();
+            }
+        }, 2000);
+
+        waterBtn.addEventListener('click', () => {
+            if (energy >= 5) {
+                oxygen = Math.min(100, oxygen + 5);
+                energy -= 5;
+                updateDisplay();
+
+                waterBtn.style.transform = "scale(0.95)";
+                setTimeout(() => waterBtn.style.transform = "scale(1)", 100);
+            } else {
+                alert("Енергія вичерпана!");
+            }
+        });
+    </script>
+</body>
+</html>
